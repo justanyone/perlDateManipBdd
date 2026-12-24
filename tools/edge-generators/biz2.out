@@ -1,0 +1,19 @@
+edge-business/workday-steps: 142 cases, 0 flagged
+edge-business/working-time-sums: 276 cases, 0 flagged
+edge-business/working-time-differences: 90 cases, 0 flagged
+edge-business/holiday-rules: 88 cases, 6 flagged
+  ! When every day is a holiday it is impossible to add a day of work x2
+       0:0:0:1*0:0:0 | got time limit | indep
+       1*1-12:0:1-31:0:0:0 | got time limit | indep
+  ! When every day is a holiday it is impossible to step one workday x2
+       0:0:0:1*0:0:0 | got time limit | indep
+       1*1-12:0:1-31:0:0:0 | got time limit | indep
+  ! When every day is a holiday it is impossible to look for the nearest workday x2
+       0:0:0:1*0:0:0 | got time limit | indep
+       1*1-12:0:1-31:0:0:0 | got time limit | indep
+  . A date text that is no date does not disturb the holidays -> reported: [parse] Invalid date
+edge-business/events: 46 cases, 0 flagged
+
+real	2m16.087s
+user	2m3.123s
+sys	0m4.007s

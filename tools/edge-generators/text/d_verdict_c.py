@@ -1,0 +1,21 @@
+
+V={}
+def v(pid,mark,why,*texts):
+    for t in texts: V.setdefault(pid,{})[t]=(mark,why)
+v("EC-VAL","~","blanks and leading zeros around a number are tolerated","FirstDay ¦ 07","FirstDay ¦ {U+0020}1","FirstDay ¦ 1{U+0020}","FirstDay ¦ 1{U+000A}","WorkWeekBeg ¦ 02")
+v("EC-VAL","!","the day may end when it begins; every later calculation fails","WorkDayBeg ¦ 17:00","WorkDayEnd ¦ 08:00")
+v("EC-VAL","!","the value is not checked",*[f"MaxRecurAttempts ¦ {x}" for x in("0","-1","x","{nothing}","1.5")],"Printable ¦ 3","Printable ¦ -1")
+v("EC-VAL","!","a list of wrong shape is taken as one name","Encoding ¦ utf-8;latin1","Encoding ¦ utf-8,latin1,ascii")
+v("EC-VAL","!","an impossible moment is stored","ForceDate ¦ 2041-02-29-00:00:00","ForceDate ¦ 2041-13-01-00:00:00")
+v("EC-VAL","~","the end of the day is stored as the next midnight","ForceDate ¦ 2041-10-17-24:00:00")
+v("EC-VAL","~","an empty file name asks for nothing","ConfigFile ¦ {nothing}")
+v("EC-YY","~","a window of a full century or more is accepted")
+v("EC-PER","!","two fields with a period are still read as a decimal hour","1 ¦ 2041-10-17 05.06")
+v("EC-MMM","!","the last second of the supported range is refused","last ¦ Dec 9999")
+v("EC-HOL","~","a name that is also a number word is not looked up","*Holidays{U+000A}4th Thursday in November = Fourth ¦ Fourth 2041")
+v("EC-FILE","!","text after the value becomes part of the value, and any value but US means day first","DateFormat=US # trailing words ¦ 3/4/2041")
+v("EC-MIX","~","the counted-seconds word is the same in every language","Spanish ¦ non-US ¦ epoch 1")
+v("EC-TRIES","!","a meaningless limit is accepted","-1")
+v("EC-BADNOW","!","the impossible moment stays in force",*[f"{m} ¦ {w}" for m in("2041-02-29-00:00:00","2041-13-01-00:00:00") for w in("now","tomorrow")])
+v("EC-BADNOW","!","now and tomorrow fall on the same day","2041-10-17-24:00:00 ¦ tomorrow")
+v("EC-VAL","!","an impossible moment is stored","SetDate ¦ 2041-02-29-00:00:00")

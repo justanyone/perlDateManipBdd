@@ -1,0 +1,8 @@
+{"family":"edge-zones","requests":[{"op":"edge.session","actions":[
+{"do":"read","name":"d","text":"2040-11-04 01:30:00 America/Chicago"},{"do":"describe","name":"d"},
+{"do":"read","name":"e","text":"2040-11-04 01:30:00 CDT"},{"do":"describe","name":"e"},{"do":"show","name":"e","as":"universal"},
+{"do":"update","name":"d","field":"minute","values":[45],"daylight":"yes"},{"do":"describe","name":"d"},
+{"do":"recurrence","name":"r","rule":"0:0:0:0:0:0:0","anchor":"2040-01-01"},{"do":"weekday","date":"2040-01-01"},{"do":"nth weekday","year":2040,"occurrence":5,"weekday":"Monday","month":2},
+{"do":"period","zone":"America/Chicago","at":"2040-11-04 01:30:00","clock":"wall","daylight":"yes"},
+{"do":"changes","zone":"Africa/Casablanca","year":2025}
+]}]}

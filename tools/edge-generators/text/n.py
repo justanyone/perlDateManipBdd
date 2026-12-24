@@ -1,0 +1,27 @@
+from obs import *
+def go(st,acts,clock="2041-10-17-09:00:00,Etc/UTC"):
+    r=run([req(st,acts,clock)])[0]
+    if not r["completed"]: print("DIED",r["error"][:200]); return
+    print(" | ".join(f"{'/'.join(map(str,a))[:50]} -> {short(x)}" for a,x in zip(acts,r["value"]["results"])))
+L1=lambda s,e:s.encode(e).hex()
+go([["Language","French"],["Encoding","iso-8859-1"]],[["read-bytes",L1("31 août 2041","latin1")],["set","Language","Spanish"],["read-bytes",L1("16 miércoles","latin1")],["read-bytes",L1("mañana","utf-8")],["read-bytes",L1("mañana","latin1")],["get","Encoding"]])
+go([["Language","French"],["Encoding","iso-8859-1"]],[["set","Language","Russian"],["read-bytes",L1("завтра","koi8-r")],["get","encoding"]])
+go([["Language","French"],["Encoding","iso-8859-1"]],[["set","Language","French"],["read-bytes",L1("31 août 2041","utf-8")]])
+go([],[["set","Language","German"],["read","morgen"],["set","Language","Dutch"],["read","morgen"],["read","gestern"],["read","gisteren"],["set","Language","Swedish"],["read","i morgon"],["set","Language","English"],["read","tomorrow"],["read","morgen"]])
+go([],[["set","Language","Spanish"],["read","mar 15 octubre 2041"],["set","Language","French"],["read","mar 15 octobre 2041"],["set","Language","Danish"],["read","fredag"]])
+go([],[["set","Language","German"],["set","Defaults","1"],["read","tomorrow"],["read","morgen"],["get","Language"]])
+go([["Language","German"]],[["read","rubbish"],["read","morgen"],["read","31. Februar 2041"],["read","28. Februar 2041"]])
+go([["Language","French"]],[["write","2041-08-15","%B"],["set","Language","German"],["write","2041-03-15","%B"],["duration","3 jours"],["duration","3 Tage"],["repeat","jeden Tag","2041-10-30","2041-10-30","2041-10-31"]])
+go([["DateFormat","non-US"]],[["read","3/4/2041"],["load","DateFormat=US"],["read","3/4/2041"],["set","DateFormat","non-US"],["read","3/4/2041"]])
+go([],[["load","DateFormat=non-US"],["set","Defaults","1"],["read","3/4/2041"]])
+go([],[["load","*Holidays","1/2 = Sample Day"],["read","Sample Day"],["set","EraseHolidays","1"],["read","Sample Day"],["load","*Holidays","3/4 = Sample Day"],["read","Sample Day"]])
+go([],[["load","*Holidays","1/2 = Alpha"],["load","*Holidays","3/4 = Beta"],["read","Alpha"],["read","Beta"]])
+go([],[["load","*Holidays","1/2 = Alpha"],["set","Defaults","1"],["read","Alpha"]])
+go([],[["load","FirstDay=7","FirstDay=9"],["get","FirstDay"],["read","Sunday week 10 in 2041"]])
+go([],[["kept-read","2041-10-17"],["kept-read-time","5:06"],["kept-read-pattern","%Y-%m-%d","2042-01-02"],["kept-value"]])
+go([],[["set","YYtoYYYY","c19"],["read","3/4/41"],["set","YYtoYYYY","x"],["read","3/4/41"],["set","YYtoYYYY","89"],["read","3/4/41"]])
+go([],[["set","Format_MMMYYYY","last"],["read","Feb 2041"],["set","Format_MMMYYYY","bad"],["read","Feb 2041"],["set","Format_MMMYYYY",""],["read","Feb 2041"]])
+go([],[["set","PeriodTimeSep","1"],["read-time","2041-10-17","5.06.07"],["set","PeriodTimeSep","0"],["read-time","2041-10-17","5.06.07"]])
+go([],[["set","Use_POSIX_Printf","1"],["write","2041-10-17 15:06:07","%P"],["set","Use_POSIX_Printf","0"],["write","2041-10-17 15:06:07","%P"]])
+go([],[["set","WorkDay24Hr","1"],["shift","2041-10-18 23:00:00","0:0:0:0:2:0:0 business"],["set","WorkDayBeg","9:00"],["set","WorkDayEnd","17:00"],["shift","2041-10-18 16:00:00","0:0:0:0:2:0:0 business"]])
+go([],[["set","WorkDayEnd","7:00"],["shift","2041-10-18 16:00:00","0:0:0:0:2:0:0 business"]])
