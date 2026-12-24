@@ -1,8 +1,12 @@
 use strict;
 use warnings;
 use Date::Manip::Date;
+use FindBin ();
+
+my $ops = do "$FindBin::Bin/ops/calendar-call.pl" or die "calendar-call: $@ $!";
 
 return {
+    %$ops,
     'calendar.is-leap-year' => sub {
         my ($request) = @_;
         my $profile = $request->{profile};

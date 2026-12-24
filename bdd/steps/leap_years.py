@@ -4,6 +4,8 @@ from pytest_bdd import given, parsers, then, when
 
 from support import adapter
 
+from steps.calendar_common import call, loads, number
+
 FAMILY = "leap-years"
 
 
@@ -25,7 +27,7 @@ def fixed_profile(name, datatable):
     assert name == "gregorian-2040"
 
 
-@given(parsers.parse('public leap-year profile "{profile}"'))
+@given(parsers.re(r'public leap-year profile "(?P<profile>[^"]+)"'))
 def profile_is(state, profile):
     state["profile"] = profile
 
@@ -37,7 +39,9 @@ def classify_range(state, first, last):
 
 @when(parsers.parse('it classifies year text "{year}"'))
 def classify_text(state, year):
-    classify(state, [year])
+    got = call(FAMILY, "leap-year", state["profile"], [year], short_year=state.get("setting"))
+    assert got["completed"], got
+    state["flags"] = {year: int(got["value"])}
 
 
 @then(parsers.parse("exactly {count:d} years are leap years"))
@@ -60,3 +64,46 @@ def leap_list(state, datatable):
 def classification_is(state, classification):
     (flag,) = state["flags"].values()
     assert flag == {"leap": 1, "common": 0}[classification]
+
+
+@given(parsers.re(r'public leap-year profile "(?P<profile>[^"]+)" with its default '
+                  r'short-year setting'))
+def profile_default(state, profile):
+    state["profile"] = profile
+
+
+@given(parsers.re(r'public leap-year profile "(?P<profile>[^"]+)" has short-year setting '
+                  r'"(?P<setting>[^"]+)"'))
+def profile_setting(state, profile, setting):
+    state.update(profile=profile, setting=setting)
+
+
+@then(parsers.parse("the returned flag is {flag:d}"))
+def returned_flag(state, flag):
+    (got,) = state["flags"].values()
+    assert got == flag
+
+
+def arguments(request):
+    fixed = {"omitted argument": [], "explicit absent value": [None], "empty text": [""],
+             "text containing one space": [" "]}
+    if request in fixed:
+        return fixed[request]
+    kind, _, text = request.partition(" ")
+    return [text.strip('"')] if kind == "text" else [number(text)]
+
+
+@when(parsers.re(r"it classifies (?P<request>(?:omitted argument|explicit absent value|"
+                 r"empty text|text .*|number .*))"))
+def classify_request(state, request):
+    state["got"] = call(FAMILY, "leap-year", state["profile"], arguments(request))
+
+
+@then(parsers.parse("the generic outcome is {outcome}"))
+def generic_outcome(state, outcome):
+    got = state["got"]
+    if outcome == "call interrupted with no return":
+        assert not got["completed"], got
+    else:
+        assert got["completed"], got
+        assert f"numeric flag {int(got['value'])}" == outcome
