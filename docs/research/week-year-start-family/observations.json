@@ -1,0 +1,4094 @@
+{
+  "environment": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PERL5LIB": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5",
+    "PERL_HASH_SEED": "0",
+    "PERL_PERTURB_KEYS": "0",
+    "TZ": "Etc/UTC"
+  },
+  "fresh_process_and_workdir": true,
+  "loaded_sha256": {
+    "local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm": "5fe1f12a7b59c57baf71c86e266b4ea06851eac0ec203a3507d019bcadbea97c",
+    "local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm": "4ab18ff883b65c3bb0d8b0a875d929117480409b4491e20f55811d5a13a70a94",
+    "local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm": "5052b2c740b190d228ef4a2e87cf248610f90519d75db2fdc723ecaa9ac679d8",
+    "local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm": "5ece620f80b039048d09b72fcb30f0e09ce8bb1151a0720db80ebdd2f9d7686f",
+    "local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm": "ae888d89540e0a35dca67a8e1f8f3f420cda95c84aaf8a6d29844e792c262362"
+  },
+  "observations": [
+    {
+      "case_id": "WYS-JAN4-MON-JAN",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-JAN4-MON-JAN",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p1",
+          "calendar.week-year-start.p2"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "jan4"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2024
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "jan4"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2024,
+                1,
+                1
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2024,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2024
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2024,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-JAN1-MON-DEC",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-JAN1-MON-DEC",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2",
+          "calendar.week-year-start.p3"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "jan1"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2022
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "jan1"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2021,
+                12,
+                27
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              12,
+              27
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2022
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              12,
+              27
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-JAN7-MON-JAN",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-JAN7-MON-JAN",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "jan7"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "jan7"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2023,
+                1,
+                2
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-DOW1-MON-JAN",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-DOW1-MON-JAN",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "dow1"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "dow1"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2023,
+                1,
+                2
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-DOW7-MON-DEC",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-DOW7-MON-DEC",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2",
+          "calendar.week-year-start.p3"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "dow7"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "dow7"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2022,
+                12,
+                26
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2022,
+              12,
+              26
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2022,
+              12,
+              26
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-FIRSTDAY-MON-JAN",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-FIRSTDAY-MON-JAN",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "firstday"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              1,
+              "Week1ofYear",
+              "firstday"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2023,
+                1,
+                2
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-FIRSTDAY-SUN-JAN",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-FIRSTDAY-SUN-JAN",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              7,
+              "Week1ofYear",
+              "firstday"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              7,
+              "Week1ofYear",
+              "firstday"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2023,
+                1,
+                1
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-JAN4-SUN-JAN",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-JAN4-SUN-JAN",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              7,
+              "Week1ofYear",
+              "jan4"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              7,
+              "Week1ofYear",
+              "jan4"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2023,
+                1,
+                1
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-DOW1-SUN-JAN",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-DOW1-SUN-JAN",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              7,
+              "Week1ofYear",
+              "dow1"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              7,
+              "Week1ofYear",
+              "dow1"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2023,
+                1,
+                1
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2023
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2023,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-JAN1-SUN-DEC",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-JAN1-SUN-DEC",
+        "category": "configured",
+        "partition_ids": [
+          "calendar.week-year-start.p2",
+          "calendar.week-year-start.p3"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "FirstDay",
+              7,
+              "Week1ofYear",
+              "jan1"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2022
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              7,
+              "Week1ofYear",
+              "jan1"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2021,
+                12,
+                26
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              12,
+              26
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2022
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              12,
+              26
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-YEAR1",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-YEAR1",
+        "category": "endpoint",
+        "partition_ids": [
+          "calendar.week-year-start.p1",
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              1
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              1,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              1
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              1,
+              1,
+              1
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-YEAR9999",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-YEAR9999",
+        "category": "endpoint",
+        "partition_ids": [
+          "calendar.week-year-start.p1",
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              9999
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                9999,
+                1,
+                4
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              9999,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              9999
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              9999,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-OMITTED",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-OMITTED",
+        "category": "unsupported-year",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                null,
+                1,
+                2
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": [
+              "Use of uninitialized value $year in exists at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n",
+              "Use of uninitialized value $year in hash element at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n"
+            ]
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              null,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": [
+              "Use of uninitialized value $year in exists at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n",
+              "Use of uninitialized value $year in hash element at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n"
+            ]
+          },
+          "request": {
+            "arguments": [],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              null,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": [
+              "Use of uninitialized value $year in exists at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n",
+              "Use of uninitialized value $y in integer subtraction (-) at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 420.\n",
+              "Use of uninitialized value $year in hash element at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 680.\n"
+            ]
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-ABSENT",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-ABSENT",
+        "category": "unsupported-year",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              null
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                null,
+                1,
+                2
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": [
+              "Use of uninitialized value $year in exists at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n",
+              "Use of uninitialized value $year in hash element at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n"
+            ]
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              null,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": [
+              "Use of uninitialized value $year in exists at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n",
+              "Use of uninitialized value $year in hash element at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n"
+            ]
+          },
+          "request": {
+            "arguments": [
+              null
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              null,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": [
+              "Use of uninitialized value $year in exists at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 635.\n",
+              "Use of uninitialized value $y in integer subtraction (-) at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 420.\n",
+              "Use of uninitialized value $year in hash element at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 680.\n"
+            ]
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-EMPTY",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-EMPTY",
+        "category": "unsupported-year",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              ""
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                "",
+                1,
+                2
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              "",
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              ""
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              "",
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": [
+              "Argument \"\" isn't numeric in integer subtraction (-) at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 420.\n"
+            ]
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-TEXT",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-TEXT",
+        "category": "unsupported-year",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              "year"
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                "year",
+                1,
+                2
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              "year",
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              "year"
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              "year",
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": [
+              "Argument \"year\" isn't numeric in integer subtraction (-) at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm line 420.\n"
+            ]
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-FRACTION",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-FRACTION",
+        "category": "unsupported-year",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              2000.5
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2000.5,
+                1,
+                3
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2000.5,
+              1,
+              3
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2000.5
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2000.5,
+              1,
+              3
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-ZERO",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-ZERO",
+        "category": "unsupported-year",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              0
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              0,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              0
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              0,
+              1,
+              2
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-NEGATIVE",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-NEGATIVE",
+        "category": "unsupported-year",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              -1
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                -1,
+                1,
+                3
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              -1,
+              1,
+              3
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              -1
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              -1,
+              1,
+              3
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-YEAR10000",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-YEAR10000",
+        "category": "unsupported-year",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              10000
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                10000,
+                1,
+                3
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              10000,
+              1,
+              3
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              10000
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              10000,
+              1,
+              3
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-CONFIG-ABA",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-CONFIG-ABA",
+        "category": "state",
+        "partition_ids": [
+          "calendar.week-year-start.p2"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          {
+            "arguments": [
+              "Week1ofYear",
+              "jan1"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          {
+            "arguments": [
+              "Week1ofYear",
+              "jan4"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2021,
+                1,
+                4
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "Week1ofYear",
+              "jan1"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2020,
+                12,
+                28
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2020,
+              12,
+              28
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2020,
+              12,
+              28
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "Week1ofYear",
+              "jan4"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2021,
+                1,
+                4
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-BAD-FIRSTDAY",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-BAD-FIRSTDAY",
+        "category": "state",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          {
+            "arguments": [
+              "FirstDay",
+              9
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2021,
+                1,
+                4
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "FirstDay",
+              9
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": [
+              "ERROR: [config_var] invalid: FirstDay: 9 at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm line 286.\n"
+            ]
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2021,
+                1,
+                4
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    },
+    {
+      "case_id": "WYS-BAD-WEEKRULE",
+      "fixture": {
+        "configuration": [
+          "Defaults=1",
+          "ForceDate=2040-02-28-10:20:30,Etc/UTC",
+          "Language=English",
+          "Encoding=ASCII",
+          "DateFormat=US",
+          "Printable=0",
+          "FirstDay=1",
+          "Week1ofYear=jan4",
+          "DefaultTime=midnight",
+          "WorkWeekBeg=1",
+          "WorkWeekEnd=5",
+          "WorkDayBeg=09:00",
+          "WorkDayEnd=17:00",
+          "WorkDay24Hr=0",
+          "EraseHolidays=1",
+          "EraseEvents=1"
+        ],
+        "configuration_error": null,
+        "distribution_version": "7.00",
+        "interface": "Date::Manip::Date",
+        "name": "oo",
+        "observations": {
+          "fixed_tomorrow": {
+            "status": 0,
+            "value": "2040022900:00:00"
+          },
+          "leap_date": {
+            "status": 0,
+            "value": "2040022916:05:09"
+          }
+        },
+        "timezone_data": {
+          "tzcode": "tzcode2026c",
+          "tzdata": "tzdata2026c"
+        }
+      },
+      "loaded": {
+        "Date/Manip/Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm",
+        "Date/Manip/Lang/english.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/english.pm",
+        "Date/Manip/Lang/index.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Lang/index.pm",
+        "Date/Manip/Obj.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm",
+        "Date/Manip/TZ_Base.pm": "/home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/TZ_Base.pm"
+      },
+      "os_name": "linux",
+      "perl_archname": "x86_64-linux-gnu-thread-multi",
+      "perl_version": "v5.40.1",
+      "reference": {
+        "archive_sha256": "37133eeb09d36da6d461546cc216b8f6a2297a43331c680a6848f3fff925975c",
+        "archive_url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.00.tar.gz",
+        "distribution_version": "7.00",
+        "release": "Date-Manip-7.00"
+      },
+      "request": {
+        "case_id": "WYS-BAD-WEEKRULE",
+        "category": "state",
+        "partition_ids": [
+          "calendar.week-year-start.p4"
+        ],
+        "steps": [
+          {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          {
+            "arguments": [
+              "Week1ofYear",
+              "dow9"
+            ],
+            "operation": "config"
+          },
+          {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          }
+        ]
+      },
+      "requested_configuration": [
+        "Defaults=1",
+        "Language=English",
+        "Encoding=ASCII",
+        "DateFormat=US",
+        "Printable=0",
+        "FirstDay=1",
+        "Week1ofYear=jan4",
+        "DefaultTime=midnight",
+        "WorkWeekBeg=1",
+        "WorkWeekEnd=5",
+        "WorkDayBeg=09:00",
+        "WorkDayEnd=17:00",
+        "WorkDay24Hr=0",
+        "EraseHolidays=1",
+        "EraseEvents=1"
+      ],
+      "setup": {
+        "call_completed": true,
+        "exception": null,
+        "return": null,
+        "return_type": "undefined",
+        "stdout": "",
+        "warnings": []
+      },
+      "steps": [
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2021,
+                1,
+                4
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "request": {
+            "arguments": [
+              "Week1ofYear",
+              "dow9"
+            ],
+            "operation": "config"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": null,
+            "return_type": "undefined",
+            "stdout": "",
+            "warnings": [
+              "ERROR: [config_var] invalid: Week1ofYear: dow9 at /home/kevin/my_code/perlDateManipBdd/local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm line 286.\n"
+            ]
+          }
+        },
+        {
+          "error_after": "",
+          "error_before": "",
+          "list": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              [
+                2021,
+                1,
+                4
+              ]
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "repeated_scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          },
+          "request": {
+            "arguments": [
+              2021
+            ],
+            "operation": "week1_day1"
+          },
+          "scalar": {
+            "call_completed": true,
+            "exception": null,
+            "return": [
+              2021,
+              1,
+              4
+            ],
+            "return_type": "ARRAY",
+            "stdout": "",
+            "warnings": []
+          }
+        }
+      ],
+      "version": "7.00"
+    }
+  ],
+  "repetitions": 2,
+  "research_source_sha256": {
+    "docs/research/contracts/calendar.json": "40d1dd7eabc7a5db9b16716a99a355dece17cbebc65c0dd2b8e11e71f8b04ad2",
+    "docs/research/inputs/calendar.json": "45c672182b217aae7a40e9c8194c60114fd96702504de8405abdd9ee7f0050e9",
+    "docs/research/observations/calendar-review.json": "4540756cfd02a6deedd93faf2101dc3d235fc1c2a443557bae73a3806b55b304",
+    "local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm": "5fe1f12a7b59c57baf71c86e266b4ea06851eac0ec203a3507d019bcadbea97c",
+    "local/date-manip-7.00/lib/perl5/Date/Manip/Base.pod": "b2a6f168023e88a64a0e6d85542fac28b2a0c688f9d43083f38672344f9ca13d",
+    "local/date-manip-7.00/lib/perl5/Date/Manip/Config.pod": "1b1f275c1d700fedc02a705eb4347e55d89906affe3cb7599e1be99f69585977",
+    "local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm": "5ece620f80b039048d09b72fcb30f0e09ce8bb1151a0720db80ebdd2f9d7686f"
+  },
+  "source_sha256": {
+    "docs/automation/reference-profiles.json": "42d0a9d5401451862d62b8ffc3cd3a9c14b411ce9b54cc489df4412722869d4e",
+    "docs/research/week-year-start-family/cases.json": "6a54b7c762582d309d746d08fddc0208f439679333c79529f2d1bb44fae0b624",
+    "tools/probes/week-year-start-family/probe.pl": "540b0fcd48ff828b93c2c739378b75c555c8695ade4f17e405efae61eb60ad9f",
+    "tools/probes/week-year-start-family/run.py": "c20285b171e01942f8c2dcb32bf887dd4be894df3b9d991a9b9b988a5bebbdb9"
+  },
+  "status": "repeatable research only",
+  "timeout_seconds": 20,
+  "workers": 4
+}

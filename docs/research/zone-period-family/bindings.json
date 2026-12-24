@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "public source bindings for the bounded timezone-period observations",
+  "primary_public_calls": [
+    {
+      "operation_id": "zone.list-periods",
+      "module": "Date::Manip::TZ",
+      "callable": "periods",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:1279",
+      "contexts": ["scalar", "list"],
+      "observed_shapes": ["receiver.periods(zone, year)", "receiver.periods(zone, undefined_start, end_year)", "receiver.periods(zone, start_year, end_year)"]
+    },
+    {
+      "operation_id": "zone.list-all-periods",
+      "module": "Date::Manip::TZ",
+      "callable": "all_periods",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:1197",
+      "contexts": ["scalar", "list"],
+      "observed_shapes": ["receiver.all_periods(zone, year)"]
+    },
+    {
+      "operation_id": "zone.period-for-date",
+      "module": "Date::Manip::TZ",
+      "callable": "date_period",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:1343",
+      "contexts": ["scalar", "list"],
+      "observed_shapes": ["receiver.date_period(six_field_date, zone, wall_clock, isdst)"]
+    }
+  ],
+  "supporting_public_calls": [
+    {"operation_id":"object.create","module":"Date::Manip::Obj","callable":"new","source":"local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:31","context":"scalar"},
+    {"operation_id":"config.apply-settings","module":"Date::Manip::Obj","callable":"config","source":"local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:273","context":"scalar"},
+    {"operation_id":"meta.reference-version","module":"Date::Manip::Obj","callable":"version","source":"local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:351","context":"scalar"},
+    {"operation_id":"context.zone-service","module":"Date::Manip::Obj","callable":"tz","source":"local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:261","context":"scalar"},
+    {"operation_id":"meta.zone-data-version","module":"Date::Manip::TZ","callable":"tzdata","source":"local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:212","context":"scalar"},
+    {"operation_id":"meta.zone-rule-version","module":"Date::Manip::TZ","callable":"tzcode","source":"local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:217","context":"scalar"},
+    {"operation_id":"error.read-state","module":"Date::Manip::Obj","callable":"err","source":"local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:331","context":"scalar","sequence":"immediately before and after each primary call in each native context"}
+  ],
+  "capture_semantics": {
+    "completed_undefined": "call_completed is true and a return field whose type is undefined is present",
+    "interrupted_call": "call_completed is false, exception is present, and return and return_type fields are absent",
+    "list_records": "each returned period is the public twelve-field period record",
+    "direct_private_entrypoints": []
+  }
+}

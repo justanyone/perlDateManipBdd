@@ -59,6 +59,7 @@ for my $context (qw(scalar list)) {
                 {class => ref($value),
                  error => capture(sub {scalar $value->err}),
                  text => capture(sub {scalar $value->value}),
+                 fields => capture(sub {[$value->value]}),
                  labels => capture(sub {[$value->holiday]})}
             } @dates];
         }

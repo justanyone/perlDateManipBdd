@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "review_disposition": "public bindings confirmed; selected mutable-state and invalid-input observations only",
+  "public_bindings": [
+    {
+      "operation_id": "zone.define-alias",
+      "module": "Date::Manip::TZ",
+      "callable": "define_alias",
+      "documentation": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pod:383-394",
+      "implementation": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:222-243"
+    },
+    {
+      "operation_id": "zone.define-abbreviation",
+      "module": "Date::Manip::TZ",
+      "callable": "define_abbrev",
+      "documentation": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pod:344-381",
+      "implementation": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:245-281"
+    },
+    {
+      "operation_id": "zone.resolve",
+      "module": "Date::Manip::TZ",
+      "callable": "zone",
+      "role": "public observer for mutation results",
+      "implementation": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:861-925,1099-1110"
+    }
+  ],
+  "supporting_public_bindings": [
+    {
+      "binding": "Date::Manip::Date->new",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:31-117",
+      "use": "create one fresh owner per case"
+    },
+    {
+      "binding": "Date::Manip::Date->config",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:273-289",
+      "use": "apply every pinned oo profile entry"
+    },
+    {
+      "binding": "Date::Manip::Date->tz",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:261-270",
+      "use": "obtain the public timezone service"
+    },
+    {
+      "binding": "Date::Manip::TZ->err",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:331-338",
+      "use": "clear and read public error text around every target call"
+    }
+  ],
+  "private_calls_made_by_probe": [],
+  "private_logic_inspected_for_case_selection": [
+    {
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:199-210",
+      "finding": "User-defined and installed aliases have distinct lookup precedence; cases reach this only through public definitions and resolution."
+    },
+    {
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:222-281",
+      "finding": "Separate add, per-item reset, global reset, validation-code, duplicate-removal, and case-folding decisions motivated the selected public sequences."
+    },
+    {
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/TZ.pm:861-925,974-1023,1099-1110",
+      "finding": "Scalar and ordered-list resolver returns distinguish first match, all matches, recognized no-match, and unrecognized request outcomes."
+    }
+  ],
+  "fixture_review": {
+    "source_profile": "docs/automation/reference-profiles.json#oo",
+    "configuration_policy": "Every profile entry is applied in recorded order, including ForceDate.",
+    "relevant_versions": {
+      "distribution": "7.00",
+      "tzdata": "tzdata2026c",
+      "tzcode": "tzcode2026c"
+    },
+    "isolation": "Each case owns a new Date, timezone service, Perl process, and temporary working directory."
+  },
+  "nonduplicate_scope": {
+    "prior_family": "docs/research/zones-business-family",
+    "prior_examples": "One alias add/reset, one alias invalid/global reset, and one abbreviation success/nonmember/reset sample existed.",
+    "added_distinctions": "Replacement retention, alias targets and chains, built-in override restoration, case folding, duplicate order, empty preference, separately observed resets, all documented abbreviation errors, scalar/list carriers, omitted/empty/undefined inputs, extra arity, and alias/abbreviation collision state."
+  },
+  "hash_source": "docs/research/zone-names-family/observations.json#research_source_sha256",
+  "completion": "The two public mutation bindings and selected resolver effects are reviewed. No finite zone dataset or whole partition is declared complete."
+}

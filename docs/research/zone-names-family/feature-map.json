@@ -1,0 +1,1269 @@
+{
+  "schema_version": 1,
+  "canonical_operations": [
+    "zone.define-alias",
+    "zone.define-abbreviation"
+  ],
+  "supporting_operation": "zone.resolve",
+  "portable_profile": {
+    "named_zone_data": "tzdata2026c",
+    "case_sensitive": false
+  },
+  "case_map": [
+    {
+      "case_id": "ZN-ALIAS-ADD-CASE",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add",
+        "resolve.forms"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "Desk-Central",
+            "america/chicago"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "DESK-CENTRAL"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "desk-central"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/aliases.feature",
+      "binding_steps": [
+        "ZN-ALIAS-ADD-CASE-S01",
+        "ZN-ALIAS-ADD-CASE-S02",
+        "ZN-ALIAS-ADD-CASE-S03"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-REPLACE",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "project-zone",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "project-zone"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "PROJECT-ZONE",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "project-zone"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/aliases.feature",
+      "binding_steps": [
+        "ZN-ALIAS-REPLACE-S01",
+        "ZN-ALIAS-REPLACE-S02",
+        "ZN-ALIAS-REPLACE-S03",
+        "ZN-ALIAS-REPLACE-S04"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-FAILED-REPLACE",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid",
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "retained-zone",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "retained-zone",
+            "No/Such_Zone"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "retained-zone"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/aliases.feature",
+      "binding_steps": [
+        "ZN-ALIAS-FAILED-REPLACE-S01",
+        "ZN-ALIAS-FAILED-REPLACE-S02",
+        "ZN-ALIAS-FAILED-REPLACE-S03"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-TARGET-ALIAS",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "US/Eastern"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "east-office",
+            "US/Eastern"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "east-office"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/aliases.feature",
+      "binding_steps": [
+        "ZN-ALIAS-TARGET-ALIAS-S01",
+        "ZN-ALIAS-TARGET-ALIAS-S02",
+        "ZN-ALIAS-TARGET-ALIAS-S03"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-CHAIN-SNAPSHOT",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "chain-a",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "chain-b",
+            "chain-a"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "chain-a",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "chain-a"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "chain-b"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ALIAS-CHAIN-SNAPSHOT-S01",
+        "ZN-ALIAS-CHAIN-SNAPSHOT-S02",
+        "ZN-ALIAS-CHAIN-SNAPSHOT-S03",
+        "ZN-ALIAS-CHAIN-SNAPSHOT-S04",
+        "ZN-ALIAS-CHAIN-SNAPSHOT-S05"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-OVERRIDE-BUILTIN",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add",
+        "alias.reset-one"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "US/Eastern"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "US/Eastern",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "us/eastern"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "US/EASTERN",
+            "RESET"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "US/Eastern"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/aliases.feature",
+      "binding_steps": [
+        "ZN-ALIAS-OVERRIDE-BUILTIN-S01",
+        "ZN-ALIAS-OVERRIDE-BUILTIN-S02",
+        "ZN-ALIAS-OVERRIDE-BUILTIN-S03",
+        "ZN-ALIAS-OVERRIDE-BUILTIN-S04",
+        "ZN-ALIAS-OVERRIDE-BUILTIN-S05"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-RESET-ALL",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.reset-all"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "reset-alpha",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "reset-beta",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "RESET",
+            "ignored"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "reset-alpha"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "reset-beta"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/aliases.feature",
+      "binding_steps": [
+        "ZN-ALIAS-RESET-ALL-S01",
+        "ZN-ALIAS-RESET-ALL-S02",
+        "ZN-ALIAS-RESET-ALL-S03",
+        "ZN-ALIAS-RESET-ALL-S04",
+        "ZN-ALIAS-RESET-ALL-S05"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-EMPTY",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            ""
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ALIAS-EMPTY-S01",
+        "ZN-ALIAS-EMPTY-S02"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-OMITTED",
+      "operation_ids": [
+        "zone.define-alias"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": []
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ALIAS-OMITTED-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-MISSING-TARGET",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "missing-target-zone"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "missing-target-zone"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ALIAS-MISSING-TARGET-S01",
+        "ZN-ALIAS-MISSING-TARGET-S02"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-EMPTY-TARGET",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "empty-target-zone",
+            ""
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "empty-target-zone"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ALIAS-EMPTY-TARGET-S01",
+        "ZN-ALIAS-EMPTY-TARGET-S02"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ALIAS-EXTRA-ARGUMENT",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "extra-zone",
+            "America/Chicago",
+            "ignored"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "extra-zone"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ALIAS-EXTRA-ARGUMENT-S01",
+        "ZN-ALIAS-EXTRA-ARGUMENT-S02"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-ORDER-CASE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.order",
+        "resolve.order"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "eDt",
+            "america/toronto",
+            "AMERICA/NEW_YORK"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "edt"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/abbreviations.feature",
+      "binding_steps": [
+        "ZN-ABBREV-ORDER-CASE-S01",
+        "ZN-ABBREV-ORDER-CASE-S02",
+        "ZN-ABBREV-ORDER-CASE-S03"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-DUPLICATE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "America/New_York",
+            "America/New_York",
+            "America/Toronto"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/abbreviations.feature",
+      "binding_steps": [
+        "ZN-ABBREV-DUPLICATE-S01",
+        "ZN-ABBREV-DUPLICATE-S02"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-ALIAS-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "US/Eastern"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/abbreviations.feature",
+      "binding_steps": [
+        "ZN-ABBREV-ALIAS-ZONE-S01",
+        "ZN-ABBREV-ALIAS-ZONE-S02"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-EMPTY-PREFERENCE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ABBREV-EMPTY-PREFERENCE-S01",
+        "ZN-ABBREV-EMPTY-PREFERENCE-S02",
+        "ZN-ABBREV-EMPTY-PREFERENCE-S03"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-RESET-ONE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.reset"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "America/Toronto"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "edt",
+            "RESET"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/abbreviations.feature",
+      "binding_steps": [
+        "ZN-ABBREV-RESET-ONE-S01",
+        "ZN-ABBREV-RESET-ONE-S02",
+        "ZN-ABBREV-RESET-ONE-S03",
+        "ZN-ABBREV-RESET-ONE-S04"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-RESET-ALL",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.reset"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "America/Toronto"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "RESET"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/abbreviations.feature",
+      "binding_steps": [
+        "ZN-ABBREV-RESET-ALL-S01",
+        "ZN-ABBREV-RESET-ALL-S02",
+        "ZN-ABBREV-RESET-ALL-S03",
+        "ZN-ABBREV-RESET-ALL-S04"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-UNKNOWN",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "ZZQ",
+            "America/New_York"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/abbreviations.feature",
+      "binding_steps": [
+        "ZN-ABBREV-UNKNOWN-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-UNKNOWN-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "No/Such_Zone"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/abbreviations.feature",
+      "binding_steps": [
+        "ZN-ABBREV-UNKNOWN-ZONE-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-NONMEMBER",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "Asia/Tokyo"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/abbreviations.feature",
+      "binding_steps": [
+        "ZN-ABBREV-NONMEMBER-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-OMITTED",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": []
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ABBREV-OMITTED-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-EMPTY",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            ""
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ABBREV-EMPTY-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-UNDEFINED-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            null
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ABBREV-UNDEFINED-ZONE-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-ABBREV-EMPTY-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            ""
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-ABBREV-EMPTY-ZONE-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-COLLISION-ALIAS-ABBREV",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add",
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "America/New_York"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "reset"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ],
+      "portable_feature": "spec/drafts/zone-names/compatibility.feature",
+      "binding_steps": [
+        "ZN-COLLISION-ALIAS-ABBREV-S01",
+        "ZN-COLLISION-ALIAS-ABBREV-S02",
+        "ZN-COLLISION-ALIAS-ABBREV-S03",
+        "ZN-COLLISION-ALIAS-ABBREV-S04",
+        "ZN-COLLISION-ALIAS-ABBREV-S05",
+        "ZN-COLLISION-ALIAS-ABBREV-S06"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-BIND-ALIAS-LIST-SUCCESS",
+      "operation_ids": [
+        "zone.define-alias"
+      ],
+      "partition_ids": [
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "list",
+          "arguments": [
+            "list-alias",
+            "America/Chicago"
+          ]
+        }
+      ],
+      "portable_feature": null,
+      "binding_steps": [
+        "ZN-BIND-ALIAS-LIST-SUCCESS-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-BIND-ALIAS-LIST-FAILURE",
+      "operation_ids": [
+        "zone.define-alias"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "typed_steps": [
+        {
+          "operation": "define_alias",
+          "context": "list",
+          "arguments": [
+            "list-alias",
+            "No/Such_Zone"
+          ]
+        }
+      ],
+      "portable_feature": null,
+      "binding_steps": [
+        "ZN-BIND-ALIAS-LIST-FAILURE-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-SUCCESS",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "America/New_York"
+          ]
+        }
+      ],
+      "portable_feature": null,
+      "binding_steps": [
+        "ZN-BIND-ABBREV-SCALAR-SUCCESS-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-RESET",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.reset"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "RESET"
+          ]
+        }
+      ],
+      "portable_feature": null,
+      "binding_steps": [
+        "ZN-BIND-ABBREV-SCALAR-RESET-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-UNKNOWN",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "ZZQ",
+            "America/New_York"
+          ]
+        }
+      ],
+      "portable_feature": null,
+      "binding_steps": [
+        "ZN-BIND-ABBREV-SCALAR-UNKNOWN-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-BAD-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "No/Such_Zone"
+          ]
+        }
+      ],
+      "portable_feature": null,
+      "binding_steps": [
+        "ZN-BIND-ABBREV-SCALAR-BAD-ZONE-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-NONMEMBER",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "typed_steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "Asia/Tokyo"
+          ]
+        }
+      ],
+      "portable_feature": null,
+      "binding_steps": [
+        "ZN-BIND-ABBREV-SCALAR-NONMEMBER-S01"
+      ],
+      "binding_feature": "spec/drafts/zone-names/perl-binding.feature",
+      "observation": "docs/research/zone-names-family/observations.json"
+    }
+  ]
+}

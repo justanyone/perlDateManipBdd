@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "operation_partitions": [
+    {
+      "partition_id": "alias.add",
+      "status": "observed-selected-not-complete",
+      "case_ids": [
+        "ZN-ALIAS-ADD-CASE",
+        "ZN-ALIAS-REPLACE",
+        "ZN-ALIAS-FAILED-REPLACE",
+        "ZN-ALIAS-TARGET-ALIAS",
+        "ZN-ALIAS-CHAIN-SNAPSHOT",
+        "ZN-ALIAS-OVERRIDE-BUILTIN",
+        "ZN-COLLISION-ALIAS-ABBREV",
+        "ZN-BIND-ALIAS-LIST-SUCCESS"
+      ]
+    },
+    {
+      "partition_id": "alias.reset-one",
+      "status": "observed-selected-not-complete",
+      "case_ids": [
+        "ZN-ALIAS-OVERRIDE-BUILTIN"
+      ]
+    },
+    {
+      "partition_id": "alias.reset-all",
+      "status": "observed-selected-not-complete",
+      "case_ids": [
+        "ZN-ALIAS-RESET-ALL"
+      ]
+    },
+    {
+      "partition_id": "alias.invalid",
+      "status": "observed-selected-not-complete",
+      "case_ids": [
+        "ZN-ALIAS-FAILED-REPLACE",
+        "ZN-ALIAS-EMPTY",
+        "ZN-ALIAS-OMITTED",
+        "ZN-ALIAS-MISSING-TARGET",
+        "ZN-ALIAS-EMPTY-TARGET",
+        "ZN-ALIAS-EXTRA-ARGUMENT",
+        "ZN-BIND-ALIAS-LIST-FAILURE"
+      ]
+    },
+    {
+      "partition_id": "abbrev.order",
+      "status": "observed-selected-not-complete",
+      "case_ids": [
+        "ZN-ABBREV-ORDER-CASE",
+        "ZN-ABBREV-DUPLICATE",
+        "ZN-ABBREV-ALIAS-ZONE",
+        "ZN-ABBREV-EMPTY-PREFERENCE",
+        "ZN-COLLISION-ALIAS-ABBREV",
+        "ZN-BIND-ABBREV-SCALAR-SUCCESS"
+      ]
+    },
+    {
+      "partition_id": "abbrev.reset",
+      "status": "observed-selected-not-complete",
+      "case_ids": [
+        "ZN-ABBREV-RESET-ONE",
+        "ZN-ABBREV-RESET-ALL",
+        "ZN-BIND-ABBREV-SCALAR-RESET"
+      ]
+    },
+    {
+      "partition_id": "abbrev.invalid",
+      "status": "observed-selected-not-complete",
+      "case_ids": [
+        "ZN-ABBREV-UNKNOWN",
+        "ZN-ABBREV-UNKNOWN-ZONE",
+        "ZN-ABBREV-NONMEMBER",
+        "ZN-ABBREV-OMITTED",
+        "ZN-ABBREV-EMPTY",
+        "ZN-ABBREV-UNDEFINED-ZONE",
+        "ZN-ABBREV-EMPTY-ZONE",
+        "ZN-BIND-ABBREV-SCALAR-UNKNOWN",
+        "ZN-BIND-ABBREV-SCALAR-BAD-ZONE",
+        "ZN-BIND-ABBREV-SCALAR-NONMEMBER"
+      ]
+    }
+  ],
+  "branch_evidence": [
+    "Alias add, replacement, failed replacement, built-in override, per-name reset, and global reset are observed through public resolution.",
+    "Abbreviation order, duplicate removal, zone-alias input, empty preference, per-name reset, and global reset are observed through public resolution.",
+    "Abbreviation errors 1, 2, and 3 retain their ordered list returns; all scalar collapses are separately recorded as binding behavior.",
+    "Case folding and an alias/abbreviation token collision are exercised on reused public services."
+  ],
+  "remaining_domains": [
+    "Other aliases, abbreviations, zone datasets, releases, and runtime versions.",
+    "Other duplicate positions, longer orderings, and abbreviation histories outside the finite named examples.",
+    "Reference, blessed, overloaded, Unicode, byte-encoded, and other native argument carriers.",
+    "Interactions with offset preferences, date/DST filters, parsing, conversion, and configuration reloads.",
+    "Concurrent mutation and state sharing between separately constructed services."
+  ],
+  "completion_statement": "This closes only the selected public-call research batch. Every partition remains observed-selected-not-complete, and no executable BDD approval is claimed."
+}

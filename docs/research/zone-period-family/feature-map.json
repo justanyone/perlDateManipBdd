@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "literal feature map for a bounded, repeatable public-call corpus; partition evidence is not a completeness claim",
+  "profile": {
+    "name": "oo",
+    "reference_release": "Date-Manip 7.00",
+    "timezone_data": "tzdata2026c",
+    "timezone_rules": "tzcode2026c",
+    "configured_zone": "Etc/UTC",
+    "fixed_reference": "2040-02-28 10:20:30 Etc/UTC"
+  },
+  "source_binding": {
+    "operation_ids": ["zone.list-periods", "zone.list-all-periods", "zone.period-for-date", "object.create", "config.apply-settings", "meta.reference-version", "context.zone-service", "meta.zone-data-version", "meta.zone-rule-version", "error.read-state"],
+    "details": "docs/research/zone-period-family/bindings.json",
+    "portable_features_prescribe_private_logic": false
+  },
+  "features": {
+    "spec/drafts/zone-periods/period-lists.feature": {
+      "classifications": ["portable"],
+      "case_ids": ["ZP-PERIODS-UTC-SINGLE", "ZP-PERIODS-FIXED-SINGLE", "ZP-PERIODS-DST-SINGLE", "ZP-PERIODS-DST-RANGE", "ZP-PERIODS-OMITTED-START", "ZP-PERIODS-DECREASING", "ZP-PERIODS-FUTURE-DST", "ZP-PERIODS-FUTURE-STABLE", "ZP-PERIODS-INVALID-ZONE", "ZP-ALL-UTC-ALIAS", "ZP-ALL-DST", "ZP-ALL-FUTURE-DST", "ZP-ALL-ENDPOINT-0001", "ZP-ALL-ENDPOINT-9999", "ZP-ALL-INVALID-ZONE"]
+    },
+    "spec/drafts/zone-periods/period-for-date.feature": {
+      "classifications": ["portable"],
+      "case_ids": ["ZP-DATE-ABSOLUTE-NORMAL", "ZP-DATE-WALL-NORMAL", "ZP-DATE-WALL-GAP", "ZP-DATE-WALL-OVERLAP-STANDARD", "ZP-DATE-WALL-OVERLAP-DAYLIGHT", "ZP-DATE-INVALID-ZONE", "ZP-DATE-YEAR-NEGATIVE", "ZP-DATE-YEAR-10000"]
+    },
+    "spec/drafts/zone-periods/fixed-zone-compatibility.feature": {
+      "classifications": ["disputed"],
+      "case_ids": ["ZP-ALL-FIXED", "ZP-DATE-WALL-FIXED"]
+    },
+    "spec/drafts/zone-periods/perl-binding.feature": {
+      "classifications": ["portable", "disputed", "binding-only"],
+      "case_ids": ["ZP-PERIODS-UTC-SINGLE", "ZP-PERIODS-FIXED-SINGLE", "ZP-PERIODS-DST-SINGLE", "ZP-PERIODS-DST-RANGE", "ZP-PERIODS-OMITTED-START", "ZP-PERIODS-DECREASING", "ZP-PERIODS-FUTURE-DST", "ZP-PERIODS-FUTURE-STABLE", "ZP-PERIODS-INVALID-ZONE", "ZP-PERIODS-NONNUMERIC-YEAR", "ZP-PERIODS-ABSENT-YEAR", "ZP-ALL-UTC-ALIAS", "ZP-ALL-FIXED", "ZP-ALL-DST", "ZP-ALL-FUTURE-DST", "ZP-ALL-ENDPOINT-0001", "ZP-ALL-ENDPOINT-9999", "ZP-ALL-INVALID-ZONE", "ZP-ALL-NONNUMERIC-YEAR", "ZP-DATE-ABSOLUTE-NORMAL", "ZP-DATE-WALL-NORMAL", "ZP-DATE-WALL-GAP", "ZP-DATE-WALL-OVERLAP-STANDARD", "ZP-DATE-WALL-OVERLAP-DAYLIGHT", "ZP-DATE-WALL-FIXED", "ZP-DATE-INVALID-ZONE", "ZP-DATE-YEAR-NEGATIVE", "ZP-DATE-YEAR-10000", "ZP-DATE-MALFORMED-SHORT", "ZP-DATE-UNSUPPORTED-CARRIER", "ZP-DATE-COERCED-FLAGS"]
+    }
+  },
+  "partition_evidence": [
+    {"partition":"periods.single","status":"evidence-present","case_ids":["ZP-PERIODS-UTC-SINGLE","ZP-PERIODS-FIXED-SINGLE","ZP-PERIODS-DST-SINGLE"]},
+    {"partition":"periods.range","status":"evidence-present","case_ids":["ZP-PERIODS-DST-RANGE","ZP-PERIODS-OMITTED-START","ZP-PERIODS-DECREASING"]},
+    {"partition":"periods.future","status":"evidence-present","case_ids":["ZP-PERIODS-FUTURE-DST","ZP-PERIODS-FUTURE-STABLE"]},
+    {"partition":"periods.invalid","status":"evidence-present","case_ids":["ZP-PERIODS-INVALID-ZONE","ZP-PERIODS-NONNUMERIC-YEAR","ZP-PERIODS-ABSENT-YEAR"]},
+    {"partition":"all-periods.normal","status":"evidence-present-with-disputed-fixed-zone","case_ids":["ZP-ALL-UTC-ALIAS","ZP-ALL-FIXED","ZP-ALL-DST"]},
+    {"partition":"all-periods.boundary","status":"evidence-present","case_ids":["ZP-ALL-FUTURE-DST","ZP-ALL-ENDPOINT-0001","ZP-ALL-ENDPOINT-9999"]},
+    {"partition":"all-periods.invalid","status":"evidence-present","case_ids":["ZP-ALL-INVALID-ZONE","ZP-ALL-NONNUMERIC-YEAR"]},
+    {"partition":"period.utc","status":"evidence-present","case_ids":["ZP-DATE-ABSOLUTE-NORMAL"]},
+    {"partition":"period.wall-normal","status":"evidence-present-with-disputed-fixed-zone","case_ids":["ZP-DATE-WALL-NORMAL","ZP-DATE-WALL-FIXED"]},
+    {"partition":"period.gap-overlap","status":"evidence-present","case_ids":["ZP-DATE-WALL-GAP","ZP-DATE-WALL-OVERLAP-STANDARD","ZP-DATE-WALL-OVERLAP-DAYLIGHT"]},
+    {"partition":"period.invalid","status":"evidence-present","case_ids":["ZP-DATE-INVALID-ZONE","ZP-DATE-YEAR-NEGATIVE","ZP-DATE-YEAR-10000","ZP-DATE-MALFORMED-SHORT","ZP-DATE-UNSUPPORTED-CARRIER","ZP-DATE-COERCED-FLAGS"]}
+  ],
+  "remaining_finite_domains": [
+    "A historical zone with more than one pre-standard offset was not added because the existing transition-boundary family already covers several historical and non-hour transitions.",
+    "The list methods' year zero, negative year, fractional year, empty text, reference carrier, and extra-argument coercions remain uncharacterized.",
+    "date_period with an omitted isdst argument, an absent or reference flag, and field lists longer than six elements remains uncharacterized.",
+    "Aliases beyond UTC and fixed-offset zones beyond Etc/GMT+5 remain uncharacterized.",
+    "No arbitrary cross-product of zones, years, dates, and native Perl carrier types was attempted."
+  ]
+}

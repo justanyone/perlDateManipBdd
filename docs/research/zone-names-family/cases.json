@@ -1,0 +1,1059 @@
+{
+  "schema_version": 1,
+  "canonical_operations": [
+    "zone.define-alias",
+    "zone.define-abbreviation"
+  ],
+  "supporting_operation": "zone.resolve",
+  "fixture": "oo",
+  "cases": [
+    {
+      "case_id": "ZN-ALIAS-ADD-CASE",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add",
+        "resolve.forms"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Define a mixed-case alias and resolve it case-insensitively.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "Desk-Central",
+            "america/chicago"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "DESK-CENTRAL"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "desk-central"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-REPLACE",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Replace a user alias target on one resolver.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "project-zone",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "project-zone"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "PROJECT-ZONE",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "project-zone"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-FAILED-REPLACE",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid",
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Reject an unknown replacement target and retain the preceding mapping.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "retained-zone",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "retained-zone",
+            "No/Such_Zone"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "retained-zone"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-TARGET-ALIAS",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Define a custom alias through an existing public alias.",
+      "steps": [
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "US/Eastern"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "east-office",
+            "US/Eastern"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "east-office"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-CHAIN-SNAPSHOT",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Observe that a new alias to a custom alias retains the then-resolved target after replacement.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "chain-a",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "chain-b",
+            "chain-a"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "chain-a",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "chain-a"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "chain-b"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-OVERRIDE-BUILTIN",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add",
+        "alias.reset-one"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Override and then restore one built-in alias.",
+      "steps": [
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "US/Eastern"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "US/Eastern",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "us/eastern"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "US/EASTERN",
+            "RESET"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "US/Eastern"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-RESET-ALL",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.reset-all"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Reset all user aliases after defining two names.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "reset-alpha",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "reset-beta",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "RESET",
+            "ignored"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "reset-alpha"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "reset-beta"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-EMPTY",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain the observed empty-alias acceptance and resolution.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "",
+            "America/Chicago"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-OMITTED",
+      "operation_ids": [
+        "zone.define-alias"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain the completed status and diagnostics for omitted alias and target.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-MISSING-TARGET",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain the completed rejection when a unique alias has no target.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "missing-target-zone"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "missing-target-zone"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-EMPTY-TARGET",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain the completed rejection for an explicit empty target.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "empty-target-zone",
+            ""
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "empty-target-zone"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ALIAS-EXTRA-ARGUMENT",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain the observed ignored extra argument.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "extra-zone",
+            "America/Chicago",
+            "ignored"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "extra-zone"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-ORDER-CASE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.order",
+        "resolve.order"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Set a case-insensitive ordered EDT preference and read all and first matches.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "eDt",
+            "america/toronto",
+            "AMERICA/NEW_YORK"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "edt"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-DUPLICATE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Remove duplicate zones while retaining first occurrence order.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "America/New_York",
+            "America/New_York",
+            "America/Toronto"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-ALIAS-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Accept an existing zone alias in an abbreviation preference.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "US/Eastern"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-EMPTY-PREFERENCE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain an empty preference and its empty first/all resolution results.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-RESET-ONE",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.reset"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Restore one abbreviation default after changing its first zone.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "America/Toronto"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "edt",
+            "RESET"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-RESET-ALL",
+      "operation_ids": [
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "abbrev.reset"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Restore all abbreviation defaults after one preference change.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "America/Toronto"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "RESET"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "scalar",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-UNKNOWN",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Reject an unknown abbreviation with code 1.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "ZZQ",
+            "America/New_York"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-UNKNOWN-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Reject an unknown zone with code 2 and the supplied zone.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "No/Such_Zone"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-NONMEMBER",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "portable",
+      "summary": "Reject a valid zone that has not used the abbreviation with code 3.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "Asia/Tokyo"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-OMITTED",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain the code and warning for an omitted abbreviation.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-EMPTY",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain the code for an empty abbreviation.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-UNDEFINED-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain the code, absent offending value, and warning for an undefined zone entry.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-ABBREV-EMPTY-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain code 2 and empty offending text for an explicit empty zone entry.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-COLLISION-ALIAS-ABBREV",
+      "operation_ids": [
+        "zone.define-alias",
+        "zone.define-abbreviation",
+        "zone.resolve"
+      ],
+      "partition_ids": [
+        "alias.add",
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "observed-compatibility",
+      "summary": "Retain alias precedence for a token also configured as an abbreviation, then reveal the abbreviation after alias reset.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "Europe/London"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "define_abbrev",
+          "context": "list",
+          "arguments": [
+            "EDT",
+            "America/New_York"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        },
+        {
+          "operation": "define_alias",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "reset"
+          ]
+        },
+        {
+          "operation": "zone",
+          "context": "list",
+          "arguments": [
+            "EDT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-BIND-ALIAS-LIST-SUCCESS",
+      "operation_ids": [
+        "zone.define-alias"
+      ],
+      "partition_ids": [
+        "alias.add"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "summary": "Observe the native list carrier for alias success.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "list",
+          "arguments": [
+            "list-alias",
+            "America/Chicago"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-BIND-ALIAS-LIST-FAILURE",
+      "operation_ids": [
+        "zone.define-alias"
+      ],
+      "partition_ids": [
+        "alias.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "summary": "Observe the native list carrier for alias failure.",
+      "steps": [
+        {
+          "operation": "define_alias",
+          "context": "list",
+          "arguments": [
+            "list-alias",
+            "No/Such_Zone"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-SUCCESS",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.order"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "summary": "Observe scalar collapse of abbreviation success.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "America/New_York"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-RESET",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.reset"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "summary": "Observe the scalar reset carrier.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "RESET"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-UNKNOWN",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "summary": "Observe scalar collapse of code 1.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "ZZQ",
+            "America/New_York"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-BAD-ZONE",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "summary": "Observe scalar collapse of code 2 and its offending zone.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "No/Such_Zone"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ZN-BIND-ABBREV-SCALAR-NONMEMBER",
+      "operation_ids": [
+        "zone.define-abbreviation"
+      ],
+      "partition_ids": [
+        "abbrev.invalid"
+      ],
+      "profile": "oo",
+      "disposition": "binding-only",
+      "summary": "Observe scalar collapse of code 3 and its offending zone.",
+      "steps": [
+        {
+          "operation": "define_abbrev",
+          "context": "scalar",
+          "arguments": [
+            "EDT",
+            "Asia/Tokyo"
+          ]
+        }
+      ]
+    }
+  ]
+}

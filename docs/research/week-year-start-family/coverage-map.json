@@ -1,0 +1,22 @@
+{
+  "operation_id": "calendar.week-year-start",
+  "prior_direct_case_count": 4,
+  "remaining_domains": [
+    "other direct valid FirstDay and Week1ofYear cross-products already exercised indirectly by the accepted 105-setting week-count matrix",
+    "other integral years and other releases or runtime versions",
+    "signed, padded, whitespace, exponent, reference, Unicode-number, NaN, and infinity year carriers",
+    "missing configuration names or values, other invalid setting spellings, and combined invalid-setting sequences",
+    "configuration-file and environment-sourced week settings rather than direct public configuration",
+    "source statement and branch execution through these public calls"
+  ],
+  "schema_version": 1,
+  "selected_case_count": 23,
+  "selected_partition_ids": [
+    "calendar.week-year-start.p1",
+    "calendar.week-year-start.p2",
+    "calendar.week-year-start.p3",
+    "calendar.week-year-start.p4"
+  ],
+  "source_coverage_measurement": "not performed for this family; no branch-completeness claim",
+  "status": "selected behavior evidence only; remaining domains explicit"
+}

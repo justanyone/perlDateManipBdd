@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "research-only source binding map",
+  "reference": "Date-Manip 7.00; tzdata2026c; tzcode2026c",
+  "bindings": [
+    {
+      "operation_id": "zone.define-alias",
+      "module": "Date::Manip::TZ",
+      "callable": "define_alias",
+      "call_shape": "receiver.define_alias(alias, zone)",
+      "disposition": "public-oo-method"
+    },
+    {
+      "operation_id": "zone.define-abbreviation",
+      "module": "Date::Manip::TZ",
+      "callable": "define_abbrev",
+      "call_shape": "receiver.define_abbrev(abbreviation, zone...)",
+      "disposition": "public-oo-method"
+    },
+    {
+      "operation_id": "zone.resolve",
+      "module": "Date::Manip::TZ",
+      "callable": "zone",
+      "call_shape": "receiver.zone(name)",
+      "disposition": "public-oo-method",
+      "role": "state observer"
+    }
+  ],
+  "setup_calls": [
+    {
+      "operation_id": "date.create",
+      "binding": "Date::Manip::Date->new"
+    },
+    {
+      "operation_id": "config.apply-settings",
+      "binding": "Date::Manip::Date->config"
+    },
+    {
+      "operation_id": "object.read-timezone-service",
+      "binding": "Date::Manip::Date->tz"
+    },
+    {
+      "operation_id": "object.read-error",
+      "binding": "Date::Manip::TZ->err"
+    },
+    {
+      "operation_id": "zone.read-data-version",
+      "binding": "Date::Manip::TZ->tzdata/tzcode"
+    }
+  ],
+  "fixture": "docs/automation/reference-profiles.json#oo",
+  "aliases": []
+}

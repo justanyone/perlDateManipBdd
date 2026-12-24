@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "operation_id": "calendar.week-year-start",
+  "fixture": "oo",
+  "prior_direct_cases": [
+    "CAL-calendar.week-year-start-week-year-start-2039-base-scalar",
+    "CAL-calendar.week-year-start-week-year-start-2040-base-scalar",
+    "CAL-calendar.week-year-start-week-year-start-2041-base-scalar",
+    "CAL-calendar.week-year-start-week-year-start-2042-base-scalar"
+  ],
+  "cases": [
+    {"case_id":"WYS-JAN4-MON-JAN","partition_ids":["calendar.week-year-start.p1","calendar.week-year-start.p2"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",1,"Week1ofYear","jan4"]},{"operation":"week1_day1","arguments":[2024]}]},
+    {"case_id":"WYS-JAN1-MON-DEC","partition_ids":["calendar.week-year-start.p2","calendar.week-year-start.p3"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",1,"Week1ofYear","jan1"]},{"operation":"week1_day1","arguments":[2022]}]},
+    {"case_id":"WYS-JAN7-MON-JAN","partition_ids":["calendar.week-year-start.p2"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",1,"Week1ofYear","jan7"]},{"operation":"week1_day1","arguments":[2023]}]},
+    {"case_id":"WYS-DOW1-MON-JAN","partition_ids":["calendar.week-year-start.p2"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",1,"Week1ofYear","dow1"]},{"operation":"week1_day1","arguments":[2023]}]},
+    {"case_id":"WYS-DOW7-MON-DEC","partition_ids":["calendar.week-year-start.p2","calendar.week-year-start.p3"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",1,"Week1ofYear","dow7"]},{"operation":"week1_day1","arguments":[2023]}]},
+    {"case_id":"WYS-FIRSTDAY-MON-JAN","partition_ids":["calendar.week-year-start.p2"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",1,"Week1ofYear","firstday"]},{"operation":"week1_day1","arguments":[2023]}]},
+    {"case_id":"WYS-FIRSTDAY-SUN-JAN","partition_ids":["calendar.week-year-start.p2"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",7,"Week1ofYear","firstday"]},{"operation":"week1_day1","arguments":[2023]}]},
+    {"case_id":"WYS-JAN4-SUN-JAN","partition_ids":["calendar.week-year-start.p2"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",7,"Week1ofYear","jan4"]},{"operation":"week1_day1","arguments":[2023]}]},
+    {"case_id":"WYS-DOW1-SUN-JAN","partition_ids":["calendar.week-year-start.p2"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",7,"Week1ofYear","dow1"]},{"operation":"week1_day1","arguments":[2023]}]},
+    {"case_id":"WYS-JAN1-SUN-DEC","partition_ids":["calendar.week-year-start.p2","calendar.week-year-start.p3"],"category":"configured","steps":[{"operation":"config","arguments":["FirstDay",7,"Week1ofYear","jan1"]},{"operation":"week1_day1","arguments":[2022]}]},
+    {"case_id":"WYS-YEAR1","partition_ids":["calendar.week-year-start.p1","calendar.week-year-start.p4"],"category":"endpoint","steps":[{"operation":"week1_day1","arguments":[1]}]},
+    {"case_id":"WYS-YEAR9999","partition_ids":["calendar.week-year-start.p1","calendar.week-year-start.p4"],"category":"endpoint","steps":[{"operation":"week1_day1","arguments":[9999]}]},
+    {"case_id":"WYS-OMITTED","partition_ids":["calendar.week-year-start.p4"],"category":"unsupported-year","steps":[{"operation":"week1_day1","arguments":[]}]},
+    {"case_id":"WYS-ABSENT","partition_ids":["calendar.week-year-start.p4"],"category":"unsupported-year","steps":[{"operation":"week1_day1","arguments":[null]}]},
+    {"case_id":"WYS-EMPTY","partition_ids":["calendar.week-year-start.p4"],"category":"unsupported-year","steps":[{"operation":"week1_day1","arguments":[""]}]},
+    {"case_id":"WYS-TEXT","partition_ids":["calendar.week-year-start.p4"],"category":"unsupported-year","steps":[{"operation":"week1_day1","arguments":["year"]}]},
+    {"case_id":"WYS-FRACTION","partition_ids":["calendar.week-year-start.p4"],"category":"unsupported-year","steps":[{"operation":"week1_day1","arguments":[2000.5]}]},
+    {"case_id":"WYS-ZERO","partition_ids":["calendar.week-year-start.p4"],"category":"unsupported-year","steps":[{"operation":"week1_day1","arguments":[0]}]},
+    {"case_id":"WYS-NEGATIVE","partition_ids":["calendar.week-year-start.p4"],"category":"unsupported-year","steps":[{"operation":"week1_day1","arguments":[-1]}]},
+    {"case_id":"WYS-YEAR10000","partition_ids":["calendar.week-year-start.p4"],"category":"unsupported-year","steps":[{"operation":"week1_day1","arguments":[10000]}]},
+    {"case_id":"WYS-CONFIG-ABA","partition_ids":["calendar.week-year-start.p2"],"category":"state","steps":[{"operation":"week1_day1","arguments":[2021]},{"operation":"config","arguments":["Week1ofYear","jan1"]},{"operation":"week1_day1","arguments":[2021]},{"operation":"config","arguments":["Week1ofYear","jan4"]},{"operation":"week1_day1","arguments":[2021]}]},
+    {"case_id":"WYS-BAD-FIRSTDAY","partition_ids":["calendar.week-year-start.p4"],"category":"state","steps":[{"operation":"week1_day1","arguments":[2021]},{"operation":"config","arguments":["FirstDay",9]},{"operation":"week1_day1","arguments":[2021]}]},
+    {"case_id":"WYS-BAD-WEEKRULE","partition_ids":["calendar.week-year-start.p4"],"category":"state","steps":[{"operation":"week1_day1","arguments":[2021]},{"operation":"config","arguments":["Week1ofYear","dow9"]},{"operation":"week1_day1","arguments":[2021]}]}
+  ]
+}

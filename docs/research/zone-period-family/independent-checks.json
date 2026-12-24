@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "independent standard-library checks; Date-Manip was not used to calculate these facts",
+  "runtime": {
+    "python": "3.14.4",
+    "zoneinfo_paths": ["/usr/share/zoneinfo", "/usr/lib/zoneinfo", "/usr/share/lib/zoneinfo", "/etc/zoneinfo"],
+    "tzdata_zi": "/usr/share/zoneinfo/tzdata.zi",
+    "tzdata_version_line": "# version 2026c",
+    "tzdata_zi_sha256": "af5c1d3bebe136d372c131bb1a45725f955a8cc2a5ae2fc5a31d3b372e145f49"
+  },
+  "facts": [
+    {"zone":"America/Chicago","civil":"2040-01-15 12:00:00","offset":"-06:00:00","abbreviation":"CST"},
+    {"zone":"America/Chicago","civil":"2040-06-01 12:00:00","offset":"-05:00:00","abbreviation":"CDT"},
+    {"zone":"America/Chicago","civil":"2040-11-04 01:30:00","fold":0,"offset":"-05:00:00","abbreviation":"CDT"},
+    {"zone":"America/Chicago","civil":"2040-11-04 01:30:00","fold":1,"offset":"-06:00:00","abbreviation":"CST"},
+    {"zone":"America/Chicago","civil":"2040-03-11 02:30:00","classification":"nonexistent because neither fold choice round-trips through UTC to the requested civil time"},
+    {"zone":"Etc/GMT+5","civil":"2040-06-01 12:00:00","offset":"-05:00:00","abbreviation":"-05","note":"IANA/POSIX fixed-zone sign; this conflicts with the pinned Date-Manip period record"}
+  ]
+}

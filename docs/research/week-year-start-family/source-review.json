@@ -1,0 +1,34 @@
+{
+  "private_source_inspection": [
+    {
+      "callable": "Date::Manip::Base::_week1_day1",
+      "disposition": "inspected to select observable public partitions; never called by the probe",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm:632-681"
+    }
+  ],
+  "probe_private_calls": [],
+  "public_entrypoints": [
+    {
+      "callable": "week1_day1",
+      "documentation": "local/date-manip-7.00/lib/perl5/Date/Manip/Base.pod:464",
+      "module": "Date::Manip::Base",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/Base.pm:626",
+      "use": "operation under observation"
+    },
+    {
+      "callable": "config",
+      "module": "Date::Manip::Obj",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:273",
+      "use": "apply public FirstDay and Week1ofYear settings"
+    },
+    {
+      "callable": "err",
+      "module": "Date::Manip::Obj",
+      "source": "local/date-manip-7.00/lib/perl5/Date/Manip/Obj.pm:331",
+      "use": "record public error state"
+    }
+  ],
+  "reference": "Date-Manip 7.00",
+  "rule_documentation": "local/date-manip-7.00/lib/perl5/Date/Manip/Config.pod:251-278",
+  "schema_version": 1
+}
