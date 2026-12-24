@@ -7,6 +7,7 @@ import json
 import os
 import shlex
 import subprocess
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,6 +20,9 @@ def command():
     perl = ["perl"]
     cover_db = os.environ.get("BDD_COVER_DB")
     if cover_db:
+        # One database per process; bdd/coverage.sh merges them.
+        os.makedirs(cover_db, exist_ok=True)
+        cover_db = f"{cover_db}/{uuid.uuid4().hex}"
         perl += [f"-I{ROOT}/local/devel-cover-1.52/lib/perl5",
                  f"-MDevel::Cover=-db,{cover_db},-silent,1,-merge,0,"
                  "-coverage,statement,branch,condition,subroutine,"
