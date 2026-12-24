@@ -111,3 +111,11 @@ upstream files, skills, or references.
 
 Skills support the requested task; they do not authorize publishing, messaging
 upstream, changing scope, or deleting existing work.
+
+## Executable suite (owner instruction 2026-12-24)
+
+The owner asked for running pytest-bdd tests over all the functions, with high
+coverage and edge cases, on what the reference actually produces. This replaces
+the planning-only scope and the Perl BDD runner plan. Follow `bdd/README.md`.
+A later Rust crate is written from the portable handoff only; its authors never
+receive Perl source, the Perl adapter, probes or research notes.
